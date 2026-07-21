@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libro de Cuentas — Presupuesto Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ledger">
+
+  <!-- Cabecera -->
+  <header class="ledger-header">
+    <div class="header-mark">§</div>
+    <div class="header-text">
+      <h1>Libro de Cuentas</h1>
+      <p>Gastos, ingresos y punto de equilibrio del mes — en pesos colombianos</p>
+    </div>
+    <div class="header-month">
+      <label for="mes-actual">Mes</label>
+      <input type="month" id="mes-actual">
+    </div>
+  </header>
+
+  <div class="ledger-body">
+
+    <!-- Pestañas tipo separador de carpeta -->
+    <nav class="tabs" aria-label="Secciones del libro">
+      <button class="tab active" data-tab="gastos">01 · Gastos</button>
+      <button class="tab" data-tab="ingresos">02 · Ingresos</button>
+      <button class="tab" data-tab="plataformas">03 · Plataformas</button>
+      <button class="tab" data-tab="resumen">04 · Resumen</button>
+    </nav>
+
+    <main class="page">
+
+      <!-- ============ GASTOS ============ -->
+      <section class="tab-panel active" id="tab-gastos">
+        <div class="panel-head">
+          <h2>Registro de gastos</h2>
+          <p class="hint">Vivienda, alimentación, educación, cargas familiares, transporte y otros.</p>
+        </div>
+
+        <form class="entry-form" id="form-gastos">
+          <div class="field">
+            <label for="g-fecha">Fecha</label>
+            <input type="date" id="g-fecha" required>
+          </div>
+          <div class="field">
+            <label for="g-categoria">Categoría</label>
+            <select id="g-categoria" required>
+              <option value="Vivienda">Vivienda</option>
+              <option value="Alimentación">Alimentación</option>
+              <option value="Educación">Educación</option>
+              <option value="Cargas Familiares">Cargas familiares</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label for="g-desc">Descripción</label>
+            <input type="text" id="g-desc" placeholder="Ej: arriendo de julio">
+          </div>
+          <div class="field">
+            <label for="g-valor">Valor (COP)</label>
+            <input type="number" id="g-valor" min="0" step="1000" required placeholder="0">
+          </div>
+          <button type="submit" class="btn-add">+ Agregar</button>
+        </form>
+
+        <table class="ledger-table" id="tabla-gastos">
+          <thead>
+            <tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th class="num">Valor</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="gastos-empty">Aún no has registrado gastos este mes.</p>
+
+        <div class="summary-strip" id="resumen-gastos-categoria"></div>
+        <div class="total-line">
+          <span>Total gastos</span>
+          <span class="num total-value" id="total-gastos">$0</span>
+        </div>
+      </section>
+
+      <!-- ============ INGRESOS ============ -->
+      <section class="tab-panel" id="tab-ingresos">
+        <div class="panel-head">
+          <h2>Registro de ingresos fijos</h2>
+          <p class="hint">Préstamos, sueldos, comisiones y servicios prestados — todo lo que no viene de las plataformas.</p>
+        </div>
+
+        <form class="entry-form" id="form-ingresos">
+          <div class="field">
+            <label for="i-fecha">Fecha</label>
+            <input type="date" id="i-fecha" required>
+          </div>
+          <div class="field">
+            <label for="i-categoria">Categoría</label>
+            <select id="i-categoria" required>
+              <option value="Préstamos">Préstamos</option>
+              <option value="Sueldos">Sueldos</option>
+              <option value="Comisiones">Comisiones</option>
+              <option value="Servicios Prestados">Servicios prestados</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label for="i-desc">Descripción</label>
+            <input type="text" id="i-desc" placeholder="Ej: sueldo quincenal">
+          </div>
+          <div class="field">
+            <label for="i-valor">Valor (COP)</label>
+            <input type="number" id="i-valor" min="0" step="1000" required placeholder="0">
+          </div>
+          <button type="submit" class="btn-add">+ Agregar</button>
+        </form>
+
+        <table class="ledger-table" id="tabla-ingresos">
+          <thead>
+            <tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th class="num">Valor</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" id="ingresos-empty">Aún no has registrado ingresos fijos este mes.</p>
+
+        <div class="summary-strip" id="resumen-ingresos-categoria"></div>
+        <div class="total-line">
+          <span>Total ingresos fijos</span>
+          <span class="num total-value" id="total-ingresos">$0</span>
+        </div>
+      </section>
+
+      <!-- ============ PLATAFORMAS ============ -->
+      <section class="tab-panel" id="tab-plataformas">
+        <div class="panel-head">
+          <h2>Parámetros de plataformas</h2>
+          <p class="hint">Ajusta estos valores con los datos reales de tu cuenta — cambian con frecuencia.</p>
+        </div>
+
+        <div class="param-block">
+          <label for="p-tasa">Tasa de cambio USD → COP</label>
+          <input type="number" id="p-tasa" min="0" step="10" value="4000">
+        </div>
+
+        <div class="platform-grid">
+          <div class="platform-card">
+            <h3>Chaturbate</h3>
+            <label for="p-cb-token">Valor de 1 token (USD)</label>
+            <input type="number" id="p-cb-token" min="0" step="0.001" value="0.05">
+            <label for="p-cb-comision">Comisión de la plataforma (%)</label>
+            <input type="number" id="p-cb-comision" min="0" max="100" step="1" value="50">
+            <label for="p-cb-split">% de la meta que cubres aquí</label>
+            <input type="number" id="p-cb-split" min="0" max="100" step="1" value="50">
+          </div>
+          <div class="platform-card">
+            <h3>Stripchat</h3>
+            <label for="p-sc-token">Valor de 1 token (USD)</label>
+            <input type="number" id="p-sc-token" min="0" step="0.001" value="0.05">
+            <label for="p-sc-comision">Comisión de la plataforma (%)</label>
+            <input type="number" id="p-sc-comision" min="0" max="100" step="1" value="50">
+            <label>% de la meta que cubres aquí</label>
+            <input type="number" id="p-sc-split" value="50" disabled>
+          </div>
+        </div>
+        <p class="note">Los porcentajes de reparto entre plataformas siempre suman 100%: ajusta Chaturbate y Stripchat se recalcula solo. El valor del token y la comisión los fija cada plataforma — lo de aquí es solo tu punto de partida editable.</p>
+      </section>
+
+      <!-- ============ RESUMEN ============ -->
+      <section class="tab-panel" id="tab-resumen">
+        <div class="panel-head">
+          <h2>Punto de equilibrio y meta de ganancia</h2>
+          <p class="hint">Se recalcula automáticamente con lo que registres en las otras pestañas.</p>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-card muted">
+            <span class="result-label">Total gastos</span>
+            <span class="result-value num" id="r-total-gastos">$0</span>
+          </div>
+          <div class="result-card muted">
+            <span class="result-label">Total ingresos fijos</span>
+            <span class="result-value num" id="r-total-ingresos">$0</span>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <h3>Punto de equilibrio <span class="tag">ganancia = $0</span></h3>
+          <div class="result-grid">
+            <div class="result-card">
+              <span class="result-label">Deben aportar las plataformas</span>
+              <span class="result-value num" id="be-cop">$0</span>
+              <span class="result-sub num" id="be-usd">US$0</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Tokens Chaturbate</span>
+              <span class="result-value num" id="be-tokens-cb">0</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Tokens Stripchat</span>
+              <span class="result-value num" id="be-tokens-sc">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-section highlight">
+          <h3>Meta con ganancia del 50% <span class="tag gold">objetivo del mes</span></h3>
+          <div class="result-grid">
+            <div class="result-card">
+              <span class="result-label">Ingreso total necesario</span>
+              <span class="result-value num" id="meta-total">$0</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Deben aportar las plataformas</span>
+              <span class="result-value num" id="meta-cop">$0</span>
+              <span class="result-sub num" id="meta-usd">US$0</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Ganancia esperada</span>
+              <span class="result-value num" id="meta-ganancia">$0</span>
+            </div>
+            <div class="result-card gold">
+              <span class="result-label">Tokens Chaturbate</span>
+              <span class="result-value num" id="meta-tokens-cb">0</span>
+            </div>
+            <div class="result-card gold">
+              <span class="result-label">Tokens Stripchat</span>
+              <span class="result-value num" id="meta-tokens-sc">0</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">Punto de equilibrio: lo mínimo que deben generar las plataformas para que ingreso total = gastos. Meta 50%: ingreso total necesario = gastos ÷ (1 − 50%) = gastos × 2, para que la ganancia sea la mitad de ese ingreso total. A ambos se les resta lo que ya cubren tus ingresos fijos, y el resto se convierte a dólares y luego a tokens según los parámetros de la pestaña Plataformas.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="ledger-footer">
+    <span>Tus datos se guardan solo en este navegador (localStorage) — nadie más los ve.</span>
+    <button id="btn-reset" class="btn-reset">Borrar todos los datos</button>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
